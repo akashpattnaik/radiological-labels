@@ -999,3 +999,98 @@ PARENT_MAP: dict[str, str] = {
     "support_devices_generic": "support_devices",
     "tracheostomy_tube": "support_devices",
 }
+
+
+# ---------------------------------------------------------------------------
+# Projections of radlabels leaves into the CheXpert-14 taxonomy.
+# Derived from Table 8 in Delbrouck et al. (2026).  Table 8 rows that key off a
+# parent label (``fracture_or_trauma``, ``support_devices``) are expanded here
+# to the corresponding child leaves so the dictionary is keyed only on labels
+# that actually have aliases.  CheXpert-14 has no ``Hernia`` head, so the
+# ``hernia_abnormality`` children are intentionally absent.
+# ---------------------------------------------------------------------------
+CHEXPERT_MAP: dict[str, str] = {
+    # direct leaf rows in Table 8
+    "atelectasis": "Atelectasis",
+    "cardiomegaly": "Cardiomegaly",
+    "consolidation": "Consolidation",
+    "enlarged_cardiomediastinum": "Enlarged Cardiomediastinum",
+    "lung_lesion": "Lung Lesion",
+    "lung_opacity": "Lung Opacity",
+    "pleural_effusion": "Pleural Effusion",
+    "pleural_other": "Pleural Other",
+    "pneumonia": "Pneumonia",
+    "pneumothorax": "Pneumothorax",
+    "pulmonary_edema": "Edema",
+    # expanded from parent fracture_or_trauma -> "Fracture"
+    "acute_rib_fracture": "Fracture",
+    "fracture_generic": "Fracture",
+    "non_acute_rib_fracture": "Fracture",
+    "shoulder_dislocation": "Fracture",
+    "subcutaneous_emphysema": "Fracture",
+    # expanded from parent support_devices -> "Support Devices"
+    "central_venous_catheter": "Support Devices",
+    "endotracheal_tube": "Support Devices",
+    "enteric_tube": "Support Devices",
+    "implantable_electronic_device": "Support Devices",
+    "intercostal_drain": "Support Devices",
+    "nonsurgical_internal_foreign_body": "Support Devices",
+    "pacemaker_electronic_cardiac_device_or_wires": "Support Devices",
+    "support_devices_generic": "Support Devices",
+    "tracheostomy_tube": "Support Devices",
+}
+
+
+# ---------------------------------------------------------------------------
+# Projections of radlabels leaves into the CXR-LT 2024 Task 2 taxonomy.
+# Derived from Table 8 in Delbrouck et al. (2026).  As with ``CHEXPERT_MAP``,
+# parent rows in Table 8 (``fracture_or_trauma``, ``hernia_abnormality``,
+# ``support_devices``) are expanded to their leaves.  Values are ``str`` for
+# one-to-one mappings and ``list[str]`` for one-to-many: ``lung_nodule_or_mass``
+# fans out to "Mass" and "Nodule", and ``subcutaneous_emphysema`` carries both
+# its parent's "Fracture" target and its own "Subcutaneous Emphysema" target.
+# ---------------------------------------------------------------------------
+CXR_LT_MAP: dict[str, str | list[str]] = {
+    # direct leaf rows in Table 8
+    "atelectasis": "Atelectasis",
+    "calcification_of_the_aorta": "Calcification of the Aorta",
+    "cardiomegaly": "Cardiomegaly",
+    "consolidation": "Consolidation",
+    "emphysema": "Emphysema",
+    "enlarged_cardiomediastinum": "Enlarged Cardiomediastinum",
+    "infiltration": "Infiltration",
+    "lung_lesion": "Lung Lesion",
+    "lung_nodule_or_mass": ["Mass", "Nodule"],
+    "lung_opacity": "Lung Opacity",
+    "pleural_effusion": "Pleural Effusion",
+    "pleural_other": "Pleural Other",
+    "pleural_thickening": "Pleural Thickening",
+    "pneumomediastinum": "Pneumomediastinum",
+    "pneumonia": "Pneumonia",
+    "pneumoperitoneum": "Pneumoperitoneum",
+    "pneumothorax": "Pneumothorax",
+    "pulmonary_edema": "Edema",
+    "pulmonary_fibrosis": "Fibrosis",
+    "tortuous_aorta": "Tortuous Aorta",
+    # expanded from parent fracture_or_trauma -> "Fracture"
+    "acute_rib_fracture": "Fracture",
+    "fracture_generic": "Fracture",
+    "non_acute_rib_fracture": "Fracture",
+    "shoulder_dislocation": "Fracture",
+    # subcutaneous_emphysema is both a fracture_or_trauma child and its own
+    # Table 8 row, so it carries both targets.
+    "subcutaneous_emphysema": ["Fracture", "Subcutaneous Emphysema"],
+    # expanded from parent hernia_abnormality -> "Hernia"
+    "hiatus_hernia": "Hernia",
+    "other_hernia": "Hernia",
+    # expanded from parent support_devices -> "Support Devices"
+    "central_venous_catheter": "Support Devices",
+    "endotracheal_tube": "Support Devices",
+    "enteric_tube": "Support Devices",
+    "implantable_electronic_device": "Support Devices",
+    "intercostal_drain": "Support Devices",
+    "nonsurgical_internal_foreign_body": "Support Devices",
+    "pacemaker_electronic_cardiac_device_or_wires": "Support Devices",
+    "support_devices_generic": "Support Devices",
+    "tracheostomy_tube": "Support Devices",
+}

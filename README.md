@@ -358,6 +358,21 @@ for leaf, status in labels.items():
 
 See `examples/04_fine_to_coarse.py` for rule-based and score-based aggregation helpers.
 
+### Projecting into CheXpert-14 / CXR-LT
+
+`CHEXPERT_MAP` and `CXR_LT_MAP` (Table 8 of the paper) project radlabels leaves
+into the CheXpert-14 and CXR-LT 2024 Task 2 taxonomies:
+
+```python
+from radlabels import CHEXPERT_MAP, CXR_LT_MAP, label_study
+
+labels, _, _ = label_study(anno)
+chexpert = {CHEXPERT_MAP[leaf]: status for leaf, status in labels.items() if leaf in CHEXPERT_MAP}
+```
+
+Most entries are 1:1 (`str`); a few are 1:many (`list[str]`) — e.g.
+`CXR_LT_MAP["lung_nodule_or_mass"] == ["Mass", "Nodule"]`.
+
 ---
 
 ## Citation

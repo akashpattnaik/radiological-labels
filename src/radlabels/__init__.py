@@ -17,13 +17,15 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Sequence
 
-from .aliases import ALIAS_VERSION, ALIASES, PARENT_MAP
+from .aliases import ALIAS_VERSION, ALIASES, CHEXPERT_MAP, CXR_LT_MAP, PARENT_MAP
 from .matcher import LABEL_NAMES, _compile_aliases, label_study
 from ._validation import validate_aliases
 
 __all__ = [
     "ALIAS_VERSION",
     "ALIASES",
+    "CHEXPERT_MAP",
+    "CXR_LT_MAP",
     "LABEL_NAMES",
     "PARENT_MAP",
     "label_study",
